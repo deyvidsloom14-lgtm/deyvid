@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Para ti 🌹</title>
+
+  <style>
+    body {
+      margin: 0;
+      background: #ffe6ef;
+      overflow: hidden;
+      font-family: "Georgia", serif;
+      text-align: center;
+    }
+
+    h1 {
+      margin-top: 40px;
+      color: #b3004c;
+      font-size: 40px;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    /* ROSAS ORDENADAS APARECIENDO */
+    .rosas {
+      margin-top: 30px;
+    }
+
+    .rosa {
+      font-size: 60px;
+      display: inline-block;
+      margin: 15px;
+      opacity: 0;
+      animation: aparecer 2s forwards;
+    }
+
+    /* Diferentes tiempos para que cada una aparezca después */
+    .rosa:nth-child(1) { animation-delay: 0.3s; }
+    .rosa:nth-child(2) { animation-delay: 0.6s; }
+    .rosa:nth-child(3) { animation-delay: 0.9s; }
+    .rosa:nth-child(4) { animation-delay: 1.2s; }
+    .rosa:nth-child(5) { animation-delay: 1.5s; }
+    .rosa:nth-child(6) { animation-delay: 1.8s; }
+
+    @keyframes aparecer {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* ROSAS CAYENDO */
+    .falling {
+      position: absolute;
+      top: -50px;
+      font-size: 40px;
+      animation: caer 6s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes caer {
+      0% { transform: translateY(0) rotate(0); }
+      100% { transform: translateY(120vh) rotate(360deg); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>🌹 Para ti 🌹</h1>
+
+  <!-- ROSAS ORDENADAS -->
+  <div class="rosas">
+    <div class="rosa">🌹</div>
+    <div class="rosa">🌹</div>
+    <div class="rosa">🌹</div>
+    <div class="rosa">🌹</div>
+    <div class="rosa">🌹</div>
+    <div class="rosa">🌹</div>
+  </div>
+
+  <!-- AUDIO (AQUÍ PEGAS TU MP3) -->
+  <audio autoplay loop>
+    <source src="https://files.catbox.moe/1649hl.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- ROSAS CAYENDO -->
+  <script>
+    function crearRosa() {
+      const rosa = document.createElement("div");
+      rosa.classList.add("falling");
+      rosa.innerHTML = "🌹";
+      rosa.style.left = Math.random() * 100 + "vw";
+      rosa.style.animationDuration = (4 + Math.random() * 4) + "s";
+
+      document.body.appendChild(rosa);
+
+      setTimeout(() => {
+        rosa.remove();
+      }, 8000);
+    }
+
+    setInterval(crearRosa, 500);
+  </script>
+
+</body>
+</html>
